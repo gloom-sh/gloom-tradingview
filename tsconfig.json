@@ -10,7 +10,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": true,
-    "types": ["bun"]
+    "types": ["node", "bun"]
   },
   "include": ["*.ts", "*.tsx"]
 }
