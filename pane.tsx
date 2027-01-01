@@ -5,7 +5,7 @@ import { Button, DataTableView, listingCell, PaneStatusBody, TextPromptDialog, u
 import { useDialog } from "gloomberb/dialog";
 import { useAppDispatch, useAssetData, usePaneInstance, usePluginAppActions, useShortcut, useThemeColors } from "gloomberb/react";
 import type { GloomPluginContext, PaneProps } from "gloomberb/types/plugin";
-import { isPlainKey, MISSING_VALUE, truncateWithEllipsis } from "gloomberb/utils";
+import { getCurrentPluginTarget, isPlainKey, MISSING_VALUE, truncateWithEllipsis } from "gloomberb/utils";
 import { preview, type Preview, type Row } from "./listings";
 import { newName, saveWatchlist } from "./save";
 
@@ -15,6 +15,7 @@ export function WatchlistPane({ focused, width, host }: PaneProps & { host?: Glo
   const colors = useThemeColors();
   const dialog = useDialog();
   const renderer = useRendererHost();
+  const web = getCurrentPluginTarget() === "web";
   const dispatch = useAppDispatch();
   const market = useAssetData();
   const { createPaneFromTemplate, notify } = usePluginAppActions();
@@ -60,8 +61,9 @@ export function WatchlistPane({ focused, width, host }: PaneProps & { host?: Glo
       if (!save) {
         const text = await dialog.prompt<string>({
           content: props => <TextPromptDialog {...props} title="Preview a watchlist" multiline rows={4}
-            body={["Paste a public TradingView link or the contents of an exported .txt file."]}
-            placeholder="https://www.tradingview.com/watchlists/…" confirmLabel="Preview" />,
+            body={[web ? "Paste the contents of a TradingView .txt export. TradingView may block shared links in the web app."
+              : "Paste a public TradingView link or the contents of an exported .txt file."]}
+            placeholder={web ? "NASDAQ:AAPL,NASDAQ:NVDA" : "https://www.tradingview.com/watchlists/…"} confirmLabel="Preview" />,
         });
         if (text?.trim()) { setInput(text.trim()); refresh(); }
         return;
@@ -114,7 +116,8 @@ export function WatchlistPane({ focused, width, host }: PaneProps & { host?: Glo
 
   if (!list) return <PaneStatusBody loading={loading} loadingLabel="Checking listings…" error={error} empty
     errorTitle="Could not preview the list" emptyTitle="Bring over a watchlist"
-    emptyMessage="Paste a public TradingView link or the text from an exported list."
+    emptyMessage={web ? "Export your watchlist as text in TradingView, then paste the file contents here."
+      : "Paste a public TradingView link or the text from an exported list."}
     actions={<Button variant="primary" label="Paste a list" shortcut="p" onPress={paste} />} />;
 
   const counts = saved ? `${saved.count} saved · ${list.rows.length - saved.count} skipped` : `${ready} ready · ${skipped} skipped`;

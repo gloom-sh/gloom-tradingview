@@ -50,6 +50,7 @@ export function parsePage(html: string, id: string): WatchlistSource {
 
 async function readPage(response: Response): Promise<string> {
   if (!response.ok || !response.body) {
+    if (response.status === 403) throw new Error("TradingView blocked this request. Export the watchlist as text and paste the file contents here.");
     if (response.status === 429) throw new Error("TradingView is busy. Try again later or paste the export.");
     throw new Error(UNAVAILABLE);
   }
