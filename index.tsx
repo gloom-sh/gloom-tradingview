@@ -40,11 +40,11 @@ const report: HeadlessPaneDefinition<"rows"> = {
 const plugin: GloomPlugin = {
   id: "tradingview",
   name: "TradingView Watchlists",
-  version: "1.0.0",
+  version: "1.0.1",
   description: "Import shared TradingView watchlists and text exports.",
   homepage: "https://github.com/gloom-sh/gloom-tradingview",
   toggleable: true,
-  targets: ["cli", "tui", "desktop"],
+  targets: ["cli", "tui", "desktop", "web"],
   hosts: ["www.tradingview.com"],
   setup(ctx) {
     host = ctx;

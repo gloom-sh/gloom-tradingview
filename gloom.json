@@ -1,13 +1,13 @@
 {
   "id": "tradingview",
   "name": "TradingView Watchlists",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "index.tsx",
   "icon": "icon.svg",
   "tagline": "Bring a public TradingView watchlist or text export into Gloom.",
   "description": "Preview a shared link or paste a TradingView export. Check exchange matches, keep sections and order, then save a new Gloom watchlist. Open a chart in Gloom or TradingView.",
   "categories": ["research", "portfolio"],
-  "targets": ["cli", "tui", "desktop"],
+  "targets": ["cli", "tui", "desktop", "web"],
   "hosts": ["www.tradingview.com"],
   "linkHosts": ["www.tradingview.com"],
   "contributes": {

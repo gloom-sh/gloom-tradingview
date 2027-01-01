@@ -10,6 +10,8 @@ With Gloom 0.21.9 or later on desktop or in the terminal, run
 gloom install gloom-sh/gloom-tradingview
 ```
 
+Gloom’s web app bundles plugins at build time. When **TVW** is available there, you can use it without installing anything.
+
 ## Import a list
 
 1. In TradingView, turn on sharing for a watchlist and copy its link. For a private list, [export it as text](https://www.tradingview.com/support/solutions/43000487233-how-to-import-or-export-a-watchlist/) and copy the file contents.
@@ -37,7 +39,7 @@ Run `gloom fn TVW <public-watchlist-id> --json` or use the full public link in q
 
 ## Privacy
 
-A public link sends only its numeric ID to www.tradingview.com. Pasted exports are parsed locally. Gloom looks up symbols using your configured market data source. Opening an external chart sends that symbol to TradingView in your browser. Saved watchlists follow your usual Gloom sync settings.
+Gloom uses only the numeric ID to request a public watchlist from www.tradingview.com. In the web app, the request goes through Gloom’s proxy. Pasted exports are parsed locally. Gloom looks up symbols using your configured market data source. Opening an external chart sends that symbol to TradingView in your browser. Saved watchlists follow your usual Gloom sync settings.
 
 The plugin uses no TradingView login or cookies. It imports list membership only. Prices and charts in Gloom use your Gloom providers. TradingView may change its shared page format. If a link stops working, paste the text export.
 
