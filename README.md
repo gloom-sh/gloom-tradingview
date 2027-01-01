@@ -10,12 +10,12 @@ With Gloom 0.21.9 or later on desktop or in the terminal, run
 gloom install gloom-sh/gloom-tradingview
 ```
 
-Gloom’s web app bundles plugins at build time. When **TVW** is available there, you can use it without installing anything.
+The [web app](https://term.gloom.sh/) includes this plugin. Use a text export there. TradingView can block shared links requested from a web server.
 
 ## Import a list
 
 1. In TradingView, turn on sharing for a watchlist and copy its link. For a private list, [export it as text](https://www.tradingview.com/support/solutions/43000487233-how-to-import-or-export-a-watchlist/) and copy the file contents.
-2. In Gloom, press **Ctrl+P** and run **TVW**. Choose **Paste a list** (`p`) and paste the link or text. A shared link also works directly in the command bar after `TVW`.
+2. In Gloom, choose **Import from TradingView** in a personal watchlist’s menu or press **Ctrl+P** and run **TVW**. Choose **Paste a list** (`p`) and paste the link or text. A shared link also works directly in the command bar after `TVW`.
 3. Review the rows. **Import** (`i`) asks for a name and creates a new personal watchlist with the matched listings. Open it later with **PF** followed by its name.
 
 Try this text without a TradingView account.

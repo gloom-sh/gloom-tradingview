@@ -40,7 +40,7 @@ const report: HeadlessPaneDefinition<"rows"> = {
 const plugin: GloomPlugin = {
   id: "tradingview",
   name: "TradingView Watchlists",
-  version: "1.0.1",
+  version: "1.0.2",
   description: "Import shared TradingView watchlists and text exports.",
   homepage: "https://github.com/gloom-sh/gloom-tradingview",
   toggleable: true,

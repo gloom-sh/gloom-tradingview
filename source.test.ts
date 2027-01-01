@@ -37,6 +37,12 @@ test("looks up only numeric IDs on the canonical origin", async () => {
   await expect(readSource("123", signal, async () => new Response(null, { status: 429 }))).rejects.toThrow("busy");
 });
 
+test("offers the export when TradingView refuses a shared link", async () => {
+  const blocked = async () => new Response("Access denied", { status: 403 });
+  await expect(readSource("123", signal, blocked)).rejects.toThrow("Export the watchlist as text");
+  await expect(readSource("123", signal, async () => new Response(null, { status: 404 }))).rejects.toThrow("sharing is on");
+});
+
 test("parses local exports with BOM, CRLF and trailing separators without calling TradingView", async () => {
   const result = await readSource("\uFEFF###Europe, LSE:VOD,\r\n###Asia,HKEX:700,", signal,
     async () => { throw new Error("unexpected fetch"); });
